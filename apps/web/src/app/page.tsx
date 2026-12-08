@@ -9,15 +9,15 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const benefits = [
   {
-    title: "Electricity use in cooling systems",
+    title: "Thermal-XR for cooling coils",
     body: "Thermal-XR helps condenser coils reject heat, reducing the load on the compressor.",
   },
   {
-    title: "Friction and wear in diesel engines",
+    title: "G-Lubricant for diesel engines",
     body: "G-Lubricant works with existing engine oil to reduce friction between moving parts.",
   },
   {
-    title: "Performance measured on site",
+    title: "Equipment performance on site",
     body: "We compare readings from your equipment before and after treatment.",
   },
 ];
@@ -67,7 +67,9 @@ export default function HomePage() {
       >
         <div className="wrap site-split home-application-grid">
           <div>
-            <h2 id="how-it-works-title">Energy savings for cooling systems</h2>
+            <h2 id="how-it-works-title">
+              Energy savings for cooling equipment
+            </h2>
             <p className="site-lead">
               Thermal-XR is a graphene coating for the coils in commercial and
               industrial cooling equipment. It helps existing HVAC and
@@ -94,15 +96,6 @@ export default function HomePage() {
         </div>
 
         <div className="home-benefits">
-          <div className="home-benefits-backdrop" data-visual>
-            <Image
-              src="/simera/fleet.webp"
-              alt=""
-              fill
-              sizes="100vw"
-              unoptimized
-            />
-          </div>
           <div className="wrap">
             <ul className="home-benefits-list">
               {benefits.map(({ title, body }) => (
@@ -132,7 +125,7 @@ export default function HomePage() {
               className="btn site-button site-button-quiet"
               href="/assessment"
             >
-              Assess your fuel savings
+              Open the fuel assessment
             </Link>
           </div>
           <div className="home-proof-map" data-visual>
@@ -154,6 +147,16 @@ export default function HomePage() {
         id="contact"
       >
         <div className="wrap home-contact-grid">
+          <div className="home-contact-panel">
+            <h2 id="contact-title">
+              Let’s start a <em>conversation</em>
+            </h2>
+            <p>
+              Tell us about your cooling equipment or fleet and what you want to
+              measure.
+            </p>
+            <ContactForm compact />
+          </div>
           <div className="site-photo home-contact-photo" data-visual>
             <Image
               src="/simera/coating-application.webp"
@@ -173,16 +176,6 @@ export default function HomePage() {
             <p>
               Energy and equipment life <em>on your site</em>
             </p>
-          </div>
-          <div className="home-contact-panel">
-            <h2 id="contact-title">
-              Let’s start a <em>conversation</em>
-            </h2>
-            <p>
-              Tell us about your cooling equipment or fleet and what you want to
-              measure.
-            </p>
-            <ContactForm compact />
           </div>
         </div>
       </section>

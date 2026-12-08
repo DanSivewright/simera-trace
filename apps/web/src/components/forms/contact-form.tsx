@@ -214,7 +214,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           ? "Sending enquiry…"
           : expanded
             ? "Send enquiry"
-            : "Continue enquiry"}
+            : "Start enquiry"}
       </button>
       <noscript>
         <p>Enable JavaScript to send this enquiry.</p>

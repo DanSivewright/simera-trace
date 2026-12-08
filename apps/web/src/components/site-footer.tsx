@@ -9,8 +9,10 @@ export function SiteFooter() {
       <div className="wrap site-footer-grid">
         <nav aria-label="Footer">
           <div>
-            <h2>Menu</h2>
-            <ul>
+            <p id="footer-menu" className="site-footer-label">
+              Menu
+            </p>
+            <ul aria-labelledby="footer-menu">
               {siteLinks.map(({ href, label }) => (
                 <li key={href}>
                   <Link href={href}>{label}</Link>
@@ -19,8 +21,10 @@ export function SiteFooter() {
             </ul>
           </div>
           <div>
-            <h2>Resources</h2>
-            <ul>
+            <p id="footer-resources" className="site-footer-label">
+              Resources
+            </p>
+            <ul aria-labelledby="footer-resources">
               <li>
                 <Link href="/contact">Contact</Link>
               </li>
