@@ -1,34 +1,43 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AssessmentWizard } from "@/components/forms/assessment-wizard";
-import { PageSection } from "@/components/page-section";
+import { SiteHero } from "@/components/site-sections";
+
+export const metadata: Metadata = {
+  title: "Mine fuel savings assessment",
+  description:
+    "Estimate potential fuel and operating cost savings using figures from your mining fleet.",
+  alternates: { canonical: "/assessment" },
+};
 
 export default function AssessmentPage() {
   return (
-    <PageSection variant="featured" pattern="grid">
-    <main className="mx-auto flex max-w-2xl flex-col gap-10 px-6 py-16">
-      <div className="flex flex-col gap-4">
-        <p className="text-label-sm text-text-sub-600">Free assessment</p>
-        <h1 className="text-title-h2 text-text-strong-950">
-          See what you could save
-        </h1>
-        <p className="text-paragraph-md text-text-sub-600">
-          Answer a few questions about your mine. You will get a rough estimate of
-          potential energy and fuel savings—typically in the 5–8% range for diesel,
-          with up to 8% possible under load. For site-specific numbers, book an
-          on-site fuel savings trial.
-        </p>
-      </div>
-
-      <AssessmentWizard />
-
-      <p className="text-paragraph-md text-text-sub-600">
-        Ready to validate on your mine?{" "}
-        <Link href="/contact" className="text-primary-base underline">
-          Start your fuel savings trial
-        </Link>
-      </p>
+    <main id="main-content" tabIndex={-1}>
+      <SiteHero
+        title="Fuel savings assessment for mines"
+        description="Use your fleet size, diesel usage and haulage costs to estimate potential savings. An on-site evaluation can establish what your equipment achieves."
+      >
+        <a className="btn site-button" href="#assessment">
+          Start the assessment
+        </a>
+      </SiteHero>
+      <section
+        aria-labelledby="assessment-heading"
+        className="section site-form-section"
+        id="assessment"
+      >
+        <div className="wrap site-form-wrap">
+          <h2 id="assessment-heading">Mine and fleet details</h2>
+          <AssessmentWizard />
+          <p className="site-form-note">
+            Have results to validate on your site?{" "}
+            <Link href="/contact" className="site-text-link">
+              Contact the team
+            </Link>
+          </p>
+        </div>
+      </section>
     </main>
-    </PageSection>
   );
 }
