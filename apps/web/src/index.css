@@ -284,7 +284,7 @@ main em {
   background: linear-gradient(90deg, rgb(4 13 17 / 0.56), rgb(4 13 17 / 0.05));
 }
 
-.home-hero::before {
+.home-hero::after {
   --hero-mark-size: clamp(300px, 42vw, 630px);
   position: absolute;
   inset: 0;
@@ -810,7 +810,7 @@ main em {
     padding-block: calc(var(--nav-height) + 30px) 64px;
   }
 
-  .home-hero::before {
+  .home-hero::after {
     --hero-mark-size: clamp(235px, 63vw, 390px);
     background-position: right calc(var(--hero-mark-size) * -0.48) top 36%;
     opacity: 0.32;
