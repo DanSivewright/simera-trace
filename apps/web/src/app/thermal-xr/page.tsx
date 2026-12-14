@@ -22,7 +22,7 @@ export default function ThermalXrPage() {
         data-enter
       >
         <div className={`wrap ${styles.heroFrame}`}>
-          <div className={`site-hero-copy ${styles.heroCopy}`}>
+          <div className={`hero-text site-hero-copy ${styles.heroCopy}`}>
             <p className={styles.productName}>Thermal-XR</p>
             <h1 id="page-title">Graphene coating for cooling coils</h1>
             <p className={`site-lead ${styles.heroLead}`}>
@@ -60,7 +60,7 @@ export default function ThermalXrPage() {
       >
         <div className={`wrap ${styles.mechanismGrid}`}>
           <div className={styles.mechanismHeading}>
-            <h2 id="coil-mechanism-title">What changes at the coil</h2>
+            <h2 id="coil-mechanism-title">Thermal-XR on condenser coils</h2>
             <p className="site-lead">
               The coating increases the metal surface’s emissivity, helping the
               condenser release heat.
@@ -75,14 +75,14 @@ export default function ThermalXrPage() {
             />
           </div>
           <div className={styles.coilDetail}>
-            <h3>Compressor load</h3>
+            <h3>Compressor power</h3>
             <p>
               Better heat rejection can lower compressor head pressure and
               electricity use.
             </p>
           </div>
           <div className={styles.coilDetail}>
-            <h3>Corrosion resistance</h3>
+            <h3>Coil corrosion resistance</h3>
             <p>
               The coating has been tested for salt-spray resistance, relevant to
               cooling equipment in coastal and industrial settings.
@@ -96,11 +96,23 @@ export default function ThermalXrPage() {
         className={`section ${styles.measurement}`}
       >
         <div className={`wrap ${styles.measurementInner}`}>
-          <h2 id="coil-measurement-title">Measuring power draw on site</h2>
+          <h2 id="coil-measurement-title">Cooling system power measurements</h2>
           <WordHighlight className={`${styles.statement} mo-wh__text`}>
             We compare power draw before and after treatment under{" "}
             <strong>comparable operating conditions.</strong>
           </WordHighlight>
+          <dl className={styles.readings}>
+            <div>
+              <dt>Before coating</dt>
+              <dd>
+                Record power draw and the conditions the system runs under.
+              </dd>
+            </div>
+            <div>
+              <dt>After coating</dt>
+              <dd>Check how power draw changes under a comparable load.</dd>
+            </div>
+          </dl>
           <Link className="site-text-link" href="/case-studies">
             See case studies
           </Link>
@@ -112,14 +124,27 @@ export default function ThermalXrPage() {
         className={`section ${styles.close}`}
       >
         <div className={`wrap ${styles.closeInner}`}>
-          <h2 id="coil-contact-title">Thermal-XR for your equipment</h2>
-          <p className="site-lead">
-            Tell us what you operate and what you want to measure. We can
-            discuss a plan and share relevant field data.
-          </p>
-          <Link className={`btn site-button ${styles.action}`} href="/contact">
-            Discuss your cooling system
-          </Link>
+          <div>
+            <h2 id="coil-contact-title">Thermal-XR for your equipment</h2>
+            <p className="site-lead">
+              Tell us what you operate and what you want to measure. We can
+              discuss a plan and share relevant field data.
+            </p>
+            <Link
+              className={`btn site-button ${styles.action}`}
+              href="/contact"
+            >
+              Discuss your cooling system
+            </Link>
+          </div>
+          <div className={styles.closeArtwork} data-visual>
+            <Image
+              alt=""
+              fill
+              sizes="(max-width: 720px) 88vw, 43vw"
+              src="/simera/footer-lattice.webp"
+            />
+          </div>
         </div>
       </section>
     </main>

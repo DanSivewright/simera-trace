@@ -40,34 +40,36 @@ export default function AboutPage() {
         className={`section hero ${styles.hero}`}
         data-enter
       >
-        <div className={`wrap ${styles.heroCopy}`}>
-          <div className="site-hero-copy">
-            <p className="site-tag">About Simera Trace</p>
-            <h1 id="page-title">Graphene trials on industrial equipment</h1>
+        <div className={`wrap ${styles.heroStage}`}>
+          <div className={`hero-text ${styles.heroCopy}`}>
+            <div className="site-hero-copy">
+              <p className="site-tag">About Simera Trace</p>
+              <h1 id="page-title">Graphene trials on industrial equipment</h1>
+            </div>
+            <div className="site-hero-copy">
+              <p className="site-lead">
+                We help operations and maintenance teams evaluate graphene
+                treatments in Africa and the Middle East.
+              </p>
+              <a className="btn site-button" href="#how-we-measure">
+                See how we measure results
+              </a>
+            </div>
           </div>
-          <div className="site-hero-copy">
-            <p className="site-lead">
-              We help operations and maintenance teams evaluate graphene
-              treatments in Africa and the Middle East.
-            </p>
-            <a className="btn site-button" href="#how-we-measure">
-              See how we measure results
-            </a>
+          <div
+            className={`site-photo ${styles.heroImage}`}
+            data-enter-media
+            data-visual
+          >
+            <Image
+              alt="Technician applying a coating to heat exchange equipment"
+              fetchPriority="high"
+              fill
+              loading="eager"
+              sizes="(max-width: 1440px) 88vw, 1260px"
+              src="/simera/coating-application.webp"
+            />
           </div>
-        </div>
-        <div
-          className={`site-photo ${styles.heroImage}`}
-          data-enter-media
-          data-visual
-        >
-          <Image
-            alt="Technician applying a coating to heat exchange equipment"
-            fetchPriority="high"
-            fill
-            loading="eager"
-            sizes="100vw"
-            src="/simera/coating-application.webp"
-          />
         </div>
       </section>
 
@@ -77,22 +79,22 @@ export default function AboutPage() {
         id="how-we-measure"
       >
         <div className={`wrap ${styles.measurementInner}`}>
-          <h2 id="measurement-title">How we measure a trial</h2>
+          <h2 id="measurement-title">Graphene trial measurements</h2>
           <SavingsStatement />
           <ol className={styles.steps}>
             <li>
-              <h3>Equipment and readings</h3>
+              <h3>Equipment baseline</h3>
               <p>
                 Agree which equipment to include and which readings matter to
                 your team.
               </p>
             </li>
             <li>
-              <h3>Treatment</h3>
+              <h3>Coating or lubricant</h3>
               <p>Apply the coating or lubricant to the agreed equipment.</p>
             </li>
             <li>
-              <h3>Results</h3>
+              <h3>Equipment performance</h3>
               <p>Compare the readings with your team to see what changed.</p>
             </li>
           </ol>

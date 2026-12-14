@@ -8,12 +8,12 @@ import styles from "./fuel-saving.module.css";
 
 const trialSteps = [
   {
-    title: "Choose the equipment",
+    title: "Diesel equipment",
     description:
       "Agree which vehicles or machines to include with your maintenance team.",
   },
   {
-    title: "Record the baseline",
+    title: "Fuel and wear baseline",
     description:
       "Record fuel use and wear indicators before adding G-Lubricant to the engine oil already in use.",
   },
@@ -54,29 +54,32 @@ export default function FuelSavingPage() {
         className={`section hero ${styles.hero}`}
         data-enter
       >
-        <div className={`wrap ${styles.heroContent}`}>
-          <p className="site-tag">G-Lubricant</p>
-          <h1 id="page-title">Graphene lubricant for diesel fleets</h1>
-          <p className="site-lead">
-            G-Lubricant is a graphene additive for engine oil in heavy
-            equipment. It helps reduce friction and wear between moving parts.
-          </p>
-          <Link
-            className={`btn site-button ${styles.heroButton}`}
-            href="/assessment"
-          >
-            Assess your fuel savings
-          </Link>
-        </div>
-        <div className={styles.fleet} data-visual data-enter-media>
-          <Image
-            alt="Mining haul trucks at an industrial site"
-            fetchPriority="high"
-            fill
-            loading="eager"
-            sizes="100vw"
-            src="/simera/fleet.webp"
-          />
+        <div className={`wrap ${styles.heroStage}`}>
+          <div className={`hero-text ${styles.heroContent}`}>
+            <p className="site-tag">G-Lubricant</p>
+            <h1 id="page-title">Graphene lubricant for diesel fleets</h1>
+            <p className="site-lead">
+              G-Lubricant helps reduce engine friction and wear. We work with
+              fleet operators in Africa and the Middle East to measure changes
+              on their equipment.
+            </p>
+            <Link
+              className={`btn site-button ${styles.heroButton}`}
+              href="/assessment"
+            >
+              Assess your fuel savings
+            </Link>
+          </div>
+          <div className={styles.fleet} data-visual data-enter-media>
+            <Image
+              alt="Mining haul trucks at an industrial site"
+              fetchPriority="high"
+              fill
+              loading="eager"
+              sizes="(max-width: 1440px) 88vw, 1260px"
+              src="/simera/fleet.webp"
+            />
+          </div>
         </div>
       </section>
 
@@ -86,7 +89,7 @@ export default function FuelSavingPage() {
       >
         <div className={`wrap ${styles.trialContent}`}>
           <div>
-            <h2 id="fleet-trial-title">How a fleet trial works</h2>
+            <h2 id="fleet-trial-title">G-Lubricant fleet trial</h2>
             <WordHighlight className="mo-wh__text site-lead">
               Measure changes in fuel use and wear on your own equipment.
             </WordHighlight>
@@ -137,18 +140,28 @@ export default function FuelSavingPage() {
         aria-labelledby="trial-contact-title"
         className={`section ${styles.close}`}
       >
-        <div className="wrap">
-          <h2 id="trial-contact-title">Discuss a fleet trial</h2>
-          <p className="site-lead">
-            Tell us what equipment you run and which fuel or wear measures you
-            want to track.
-          </p>
-          <Link
-            className={`btn site-button ${styles.closeButton}`}
-            href="/contact"
-          >
-            Contact the team
-          </Link>
+        <div className={`wrap ${styles.closeContent}`}>
+          <div>
+            <h2 id="trial-contact-title">A lubricant trial for your fleet</h2>
+            <p className="site-lead">
+              Tell us what equipment you run and which fuel or wear measures you
+              want to track.
+            </p>
+            <Link
+              className={`btn site-button ${styles.closeButton}`}
+              href="/contact"
+            >
+              Contact the team
+            </Link>
+          </div>
+          <div className={styles.closeArtwork} data-visual>
+            <Image
+              alt=""
+              fill
+              sizes="(max-width: 1440px) 88vw, 1260px"
+              src="/simera/footer-lattice.webp"
+            />
+          </div>
         </div>
       </section>
     </main>

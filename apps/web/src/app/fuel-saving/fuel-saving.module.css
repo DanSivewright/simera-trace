@@ -4,9 +4,14 @@
   position: relative;
   display: grid;
   min-block-size: 100svh;
-  grid-template-rows: auto minmax(clamp(200px, 44svh, 520px), 1fr);
+  padding-bottom: clamp(20px, 4vh, 40px);
   color: var(--paper);
   background: var(--graphite-deep);
+}
+
+.heroStage {
+  display: grid;
+  grid-template-rows: auto minmax(clamp(170px, 30svh, 390px), 1fr);
 }
 
 .heroContent {
@@ -100,14 +105,14 @@
 
 .steps p {
   max-inline-size: 32ch;
-  color: var(--body-muted);
+  color: var(--body-ink);
 }
 
 .educationContent {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: clamp(32px, 6vw, 88px);
+  gap: 24px;
 }
 
 .videoList {
@@ -144,11 +149,26 @@
 
 .close {
   --h: 1;
+  display: grid;
+  align-items: center;
   min-block-size: 100svh;
-  padding-block: clamp(56px, 15svh, 160px);
-  background:
-    var(--mint) url("/simera/footer-lattice.webp") center bottom / 100% auto
-    no-repeat;
+  padding-block: clamp(56px, 10svh, 96px);
+  background: var(--mint);
+}
+
+.closeContent {
+  display: grid;
+  gap: clamp(32px, 7vh, 72px);
+}
+
+.closeArtwork {
+  position: relative;
+  min-block-size: clamp(180px, 32vh, 350px);
+  background: var(--graphite-deep);
+}
+
+.closeArtwork img {
+  object-fit: contain;
 }
 
 .closeButton {
@@ -156,14 +176,8 @@
 }
 
 @media (max-width: 767px) {
-  .hero {
-    grid-template-rows: auto minmax(clamp(180px, 36svh, 380px), 1fr);
-  }
-
-  .trial,
-  .education,
-  .close {
-    min-block-size: min(100svh, 760px);
+  .heroStage {
+    grid-template-rows: auto minmax(clamp(180px, 28svh, 380px), 1fr);
   }
 
   .steps,
@@ -176,7 +190,8 @@
   }
 
   .lattice {
-    min-block-size: clamp(220px, 42svh, 380px);
+    min-block-size: 0;
+    aspect-ratio: 16 / 9;
   }
 }
 

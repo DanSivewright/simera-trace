@@ -14,7 +14,6 @@
   display: grid;
   align-items: end;
   justify-items: start;
-  padding: clamp(18px, 3vw, 46px);
 }
 
 .heroPhoto {
@@ -57,7 +56,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: center;
-  gap: clamp(18px, 3vh, 34px) clamp(24px, 5vw, 72px);
+  gap: clamp(18px, 3vh, 34px) 24px;
 }
 
 .mechanismHeading {
@@ -65,7 +64,7 @@
   display: grid;
   align-items: end;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px clamp(24px, 5vw, 72px);
+  gap: 12px 24px;
 }
 
 .mechanismHeading h2 {
@@ -103,18 +102,16 @@
   --accent: var(--graphite);
   --font-display: var(--font-open-sans);
   --display-weight: 700;
-  --t-h2: clamp(2rem, 5.75vw, 5rem);
+  --t-h2: clamp(1.65rem, 3.1vw, 3rem);
   --display-tracking: -0.045em;
 }
 
 .measurementInner h2 {
   max-inline-size: 27ch;
-  font-size: clamp(1.125rem, 1.65vw, 1.5rem);
-  letter-spacing: -0.025em;
 }
 
 .measurementInner .statement {
-  max-inline-size: 19ch;
+  max-inline-size: 26ch;
   margin-block: clamp(24px, 5vh, 60px);
   color: var(--graphite-deep);
   font-size: var(--t-h2);
@@ -136,12 +133,36 @@
   color: var(--accent);
 }
 
+.readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vh, 32px) 24px;
+  margin-block: 0 24px;
+}
+
+.readings div {
+  border-top: 1px solid var(--graphite);
+  padding-top: 14px;
+}
+
+.readings dt {
+  font-weight: 700;
+}
+
+.readings dd {
+  margin-block-start: 5px;
+}
+
 .close {
   --site-focus-ring: var(--electron);
   color: var(--paper);
-  background:
-    var(--graphite-deep) url("/simera/footer-lattice.webp") center / cover
-    no-repeat;
+  background: var(--graphite-deep);
+}
+
+.closeInner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .closeInner h2 {
@@ -150,6 +171,15 @@
 
 .closeInner p {
   margin-block: 22px 28px;
+}
+
+.closeArtwork {
+  position: relative;
+  min-block-size: clamp(220px, 55vh, 525px);
+}
+
+.closeArtwork img {
+  object-fit: contain;
 }
 
 @media (max-width: 720px) {
@@ -186,13 +216,19 @@
   }
 
   .mechanismGrid,
-  .mechanismHeading {
+  .mechanismHeading,
+  .readings,
+  .closeInner {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .systemPhoto {
     min-block-size: 0;
     aspect-ratio: 4 / 3;
+  }
+
+  .closeArtwork {
+    min-block-size: clamp(180px, 30svh, 300px);
   }
 
   .heroCopy .action,

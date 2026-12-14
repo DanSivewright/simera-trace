@@ -32,11 +32,6 @@ export function WordHighlight({
         }
 
         destroy = moment?.destroy;
-        // Keep the split words readable as an ordinary paragraph.
-        element.removeAttribute("aria-label");
-        for (const word of element.querySelectorAll(".mo-w[aria-hidden]")) {
-          word.removeAttribute("aria-hidden");
-        }
       } catch {
         if (active) element.classList.add("mo-safe");
       }
@@ -50,9 +45,17 @@ export function WordHighlight({
   }, []);
 
   return (
-    <p ref={statement} className={className} data-moment="word-highlight">
-      {children}
-    </p>
+    <>
+      <span className="sr-only">{children}</span>
+      <p
+        aria-hidden
+        ref={statement}
+        className={className}
+        data-moment="word-highlight"
+      >
+        {children}
+      </p>
+    </>
   );
 }
 

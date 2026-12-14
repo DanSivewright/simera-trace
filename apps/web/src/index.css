@@ -60,9 +60,15 @@ body {
 }
 
 .site-header {
+  --site-focus-ring: var(--electron);
   position: absolute;
   inset: 0 0 auto;
   z-index: 30;
+}
+
+.site-header :is(.site-logo, .site-nav a):focus-visible {
+  background: var(--graphite-deep);
+  box-shadow: 0 0 0 4px var(--graphite-deep);
 }
 
 .site-header-inner {
