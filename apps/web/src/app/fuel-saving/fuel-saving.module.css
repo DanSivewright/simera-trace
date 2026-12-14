@@ -1,0 +1,181 @@
+.hero {
+  --h: 1;
+  position: relative;
+  display: grid;
+  min-block-size: 100svh;
+  grid-template-rows: auto minmax(clamp(200px, 44svh, 520px), 1fr);
+  color: var(--paper);
+  background: var(--graphite-deep);
+}
+
+.heroContent {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: clamp(12px, 2.2vh, 22px);
+  padding-block: calc(var(--nav-height) + clamp(12px, 3.8vh, 42px))
+    clamp(32px, 6vh, 68px);
+}
+
+.heroContent h1 {
+  max-inline-size: 20ch;
+}
+
+.fleet {
+  position: relative;
+  overflow: hidden;
+}
+
+.fleet img {
+  object-fit: cover;
+  object-position: center 56%;
+}
+
+.trial,
+.education {
+  --h: 1;
+  min-block-size: 100svh;
+  padding-block: clamp(56px, 11svh, 112px);
+}
+
+.trial {
+  --bg: var(--lumen);
+  --ink: var(--graphite-deep);
+  background: var(--lumen);
+}
+
+.trialContent {
+  display: grid;
+  gap: clamp(42px, 11vh, 110px);
+}
+
+.trialContent h2,
+.educationContent h2,
+.close h2 {
+  margin-block-end: 20px;
+}
+
+.steps,
+.videoList {
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.steps li::marker,
+.videoList li::marker {
+  font-size: 0;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 56px);
+}
+
+.steps li {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 13px;
+  border-block-start: 1px solid var(--graphite);
+  padding-block-start: 22px;
+}
+
+.stepNumber {
+  display: block;
+  color: var(--graphite);
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.steps p {
+  max-inline-size: 32ch;
+  color: var(--body-muted);
+}
+
+.educationContent {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(32px, 6vw, 88px);
+}
+
+.videoList {
+  border-block-start: 1px solid var(--graphite);
+}
+
+.videoList li {
+  border-block-end: 1px solid var(--graphite);
+}
+
+.videoList a {
+  display: flex;
+  inline-size: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  min-block-size: 64px;
+}
+
+.videoList a::after {
+  content: "↗";
+}
+
+.lattice {
+  position: relative;
+  min-block-size: min(52svh, 600px);
+  overflow: hidden;
+  background: var(--graphite);
+}
+
+.lattice img {
+  object-fit: cover;
+}
+
+.close {
+  --h: 1;
+  min-block-size: 100svh;
+  padding-block: clamp(56px, 15svh, 160px);
+  background:
+    var(--mint) url("/simera/footer-lattice.webp") center bottom / 100% auto
+    no-repeat;
+}
+
+.closeButton {
+  margin-block-start: 24px;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    grid-template-rows: auto minmax(clamp(180px, 36svh, 380px), 1fr);
+  }
+
+  .trial,
+  .education,
+  .close {
+    min-block-size: min(100svh, 760px);
+  }
+
+  .steps,
+  .educationContent {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps p {
+    max-inline-size: 44ch;
+  }
+
+  .lattice {
+    min-block-size: clamp(220px, 42svh, 380px);
+  }
+}
+
+@media (max-width: 480px) {
+  .heroButton,
+  .closeButton {
+    inline-size: 100%;
+  }
+}

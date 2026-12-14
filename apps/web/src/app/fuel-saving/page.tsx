@@ -1,7 +1,26 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
-import { SiteClose, SiteHero } from "@/components/site-sections";
+import styles from "./fuel-saving.module.css";
+
+const trialSteps = [
+  {
+    title: "Choose the equipment",
+    description:
+      "Agree which vehicles or machines to include with your maintenance team.",
+  },
+  {
+    title: "Record the baseline",
+    description:
+      "Record fuel use and wear indicators before adding G-Lubricant to the engine oil already in use.",
+  },
+  {
+    title: "Compare the results",
+    description:
+      "Measure fuel use and wear under comparable operating loads to inform a rollout decision.",
+  },
+];
 
 const videos = [
   {
@@ -28,63 +47,107 @@ export const metadata: Metadata = {
 export default function FuelSavingPage() {
   return (
     <main id="main-content" tabIndex={-1}>
-      <SiteHero
-        label="G-Lubricant"
-        title="Graphene lubricant for diesel fleets"
-        description="G-Lubricant is a graphene additive for existing engine oil in heavy equipment. It helps reduce friction and wear between moving parts."
-        image={{
-          src: "/simera/fleet.webp",
-          alt: "Mining haul trucks at an industrial site",
-        }}
+      <section
+        aria-labelledby="page-title"
+        className={`section hero ${styles.hero}`}
+        data-enter
       >
-        <Link className="btn site-button" href="/assessment">
-          Assess your fuel savings
-        </Link>
-      </SiteHero>
-      <section className="section site-editorial">
-        <div className="wrap site-split">
-          <div>
-            <h2>Fuel and wear measurements on your fleet</h2>
-            <p>
-              We work with your maintenance team to agree which assets to
-              include and compare their fuel use and wear indicators under
-              typical operating loads.
-            </p>
-          </div>
-          <ul className="site-editorial-row-list">
-            <li>
-              <h3>Existing oil programme</h3>
-              <p>
-                The additive is mixed into the engine oil already used by the
-                equipment.
-              </p>
-            </li>
-            <li>
-              <h3>On-site evaluation</h3>
-              <p>
-                We start from your baseline, then use measurements from your
-                equipment to inform rollout.
-              </p>
-            </li>
-            <li>
-              <h3>Videos on graphene lubrication</h3>
-              <ul className="site-video-links">
-                {videos.map(({ href, title }) => (
-                  <li key={href}>
-                    <a className="site-text-link" href={href}>
-                      {title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          </ul>
+        <div className={`wrap ${styles.heroContent}`}>
+          <p className="site-tag">G-Lubricant</p>
+          <h1 id="page-title">Graphene lubricant for diesel fleets</h1>
+          <p className="site-lead">
+            G-Lubricant is a graphene additive for engine oil in heavy
+            equipment. It helps reduce friction and wear between moving parts.
+          </p>
+          <Link
+            className={`btn site-button ${styles.heroButton}`}
+            href="/assessment"
+          >
+            Assess your fuel savings
+          </Link>
+        </div>
+        <div className={styles.fleet} data-visual data-enter-media>
+          <Image
+            alt="Mining haul trucks at an industrial site"
+            fetchPriority="high"
+            fill
+            sizes="100vw"
+            src="/simera/fleet.webp"
+          />
         </div>
       </section>
-      <SiteClose
-        title="A trial for your fleet"
-        description="Share the equipment you operate and the outcomes you want to measure."
-      />
+
+      <section
+        aria-labelledby="fleet-trial-title"
+        className={`section ${styles.trial}`}
+      >
+        <div className={`wrap ${styles.trialContent}`}>
+          <div>
+            <h2 id="fleet-trial-title">How a fleet trial works</h2>
+            <p className="mo-wh__text site-lead" data-moment="word-highlight">
+              Measure changes in fuel use and wear on your own equipment.
+            </p>
+          </div>
+          <ol className={styles.steps}>
+            {trialSteps.map((step, index) => (
+              <li key={step.title}>
+                <span aria-hidden="true" className={styles.stepNumber}>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="graphene-videos-title"
+        className={`section ${styles.education}`}
+      >
+        <div className={`wrap ${styles.educationContent}`}>
+          <div>
+            <h2 id="graphene-videos-title">Graphene and engine oil</h2>
+            <ul className={styles.videoList}>
+              {videos.map(({ href, title }) => (
+                <li key={href}>
+                  <a className="site-text-link" href={href}>
+                    {title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className={styles.lattice} data-visual>
+            <Image
+              alt=""
+              fill
+              sizes="(max-width: 767px) 88vw, 43vw"
+              src="/simera/graphene-lattice.webp"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="trial-contact-title"
+        className={`section ${styles.close}`}
+      >
+        <div className="wrap">
+          <h2 id="trial-contact-title">Discuss a fleet trial</h2>
+          <p className="site-lead">
+            Tell us what equipment you run and which fuel or wear measures you
+            want to track.
+          </p>
+          <Link
+            className={`btn site-button ${styles.closeButton}`}
+            href="/contact"
+          >
+            Contact the team
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }
