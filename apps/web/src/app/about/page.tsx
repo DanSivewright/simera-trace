@@ -20,7 +20,7 @@ const treatments = [
     description:
       "A coating that helps HVAC and refrigeration coils release heat.",
     image: "/simera/cooling-system.webp",
-    alt: "Fan assemblies on outdoor cooling equipment",
+    alt: "Fan assemblies on cooling equipment",
   },
   {
     href: "/fuel-saving",
@@ -64,9 +64,9 @@ export default function AboutPage() {
             alt="Technician applying a coating to heat exchange equipment"
             fetchPriority="high"
             fill
+            loading="eager"
             sizes="100vw"
             src="/simera/coating-application.webp"
-            unoptimized
           />
         </div>
       </section>
@@ -119,7 +119,6 @@ export default function AboutPage() {
                     fill
                     sizes="(max-width: 700px) 88vw, 44vw"
                     src={image}
-                    unoptimized
                   />
                 </div>
                 <h3>{name}</h3>
@@ -154,7 +153,6 @@ export default function AboutPage() {
               height={672}
               sizes="(max-width: 700px) 70vw, 38vw"
               src="/simera/africa-network.webp"
-              unoptimized
               width={645}
             />
           </div>

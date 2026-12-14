@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { MeasurementStatement } from "./measurement-statement";
+import { WordHighlight } from "@/components/savings-statement";
+
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -45,9 +46,9 @@ export default function ThermalXrPage() {
               alt="Technician applying Thermal-XR to heat exchange equipment"
               fetchPriority="high"
               fill
+              loading="eager"
               sizes="(max-width: 720px) 88vw, (max-width: 1440px) 88vw, 1260px"
               src="/simera/coating-application.webp"
-              unoptimized
             />
           </div>
         </div>
@@ -67,11 +68,10 @@ export default function ThermalXrPage() {
           </div>
           <div className={`site-photo ${styles.systemPhoto}`} data-visual>
             <Image
-              alt="Fans and coils on an outdoor cooling system"
+              alt="Fans and coils on cooling equipment"
               fill
               sizes="(max-width: 1440px) 88vw, 1260px"
               src="/simera/cooling-system.webp"
-              unoptimized
             />
           </div>
           <div className={styles.coilDetail}>
@@ -97,7 +97,10 @@ export default function ThermalXrPage() {
       >
         <div className={`wrap ${styles.measurementInner}`}>
           <h2 id="coil-measurement-title">Measuring power draw on site</h2>
-          <MeasurementStatement />
+          <WordHighlight className={`${styles.statement} mo-wh__text`}>
+            We compare power draw before and after treatment under{" "}
+            <strong>comparable operating conditions.</strong>
+          </WordHighlight>
           <Link className="site-text-link" href="/case-studies">
             See case studies
           </Link>

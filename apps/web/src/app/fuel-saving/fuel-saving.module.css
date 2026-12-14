@@ -1,4 +1,5 @@
 .hero {
+  --site-focus-ring: var(--electron);
   --h: 1;
   position: relative;
   display: grid;
@@ -42,6 +43,12 @@
   --bg: var(--lumen);
   --ink: var(--graphite-deep);
   background: var(--lumen);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trial [class~="mo-w"]:not([class~="is-on"]) {
+    color: color-mix(in oklab, var(--ink) 70%, var(--bg));
+  }
 }
 
 .trialContent {

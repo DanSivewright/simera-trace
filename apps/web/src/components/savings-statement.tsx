@@ -2,7 +2,13 @@
 
 import { useEffect, useRef } from "react";
 
-export function SavingsStatement() {
+export function WordHighlight({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   const statement = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
@@ -20,10 +26,19 @@ export function SavingsStatement() {
         if (!active) return;
 
         const moment = await mount(element);
-        if (active) destroy = moment?.destroy;
-        else moment?.destroy?.();
+        if (!active) {
+          moment?.destroy?.();
+          return;
+        }
+
+        destroy = moment?.destroy;
+        // Keep the split words readable as an ordinary paragraph.
+        element.removeAttribute("aria-label");
+        for (const word of element.querySelectorAll(".mo-w[aria-hidden]")) {
+          word.removeAttribute("aria-hidden");
+        }
       } catch {
-        element.classList.add("mo-safe");
+        if (active) element.classList.add("mo-safe");
       }
     };
 
@@ -35,13 +50,17 @@ export function SavingsStatement() {
   }, []);
 
   return (
-    <p
-      ref={statement}
-      className="site-lead proof-statement"
-      data-moment="word-highlight"
-    >
+    <p ref={statement} className={className} data-moment="word-highlight">
+      {children}
+    </p>
+  );
+}
+
+export function SavingsStatement() {
+  return (
+    <WordHighlight className="site-lead proof-statement">
       We work with your team to establish a <strong>baseline</strong> and
       measure results under comparable operating conditions.
-    </p>
+    </WordHighlight>
   );
 }

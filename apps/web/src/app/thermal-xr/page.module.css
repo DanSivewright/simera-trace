@@ -1,4 +1,5 @@
 .hero {
+  --site-focus-ring: var(--electron);
   min-block-size: 100svh;
   display: grid;
   color: var(--paper);
@@ -136,6 +137,7 @@
 }
 
 .close {
+  --site-focus-ring: var(--electron);
   color: var(--paper);
   background:
     var(--graphite-deep) url("/simera/footer-lattice.webp") center / cover

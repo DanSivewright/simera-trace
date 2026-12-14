@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { WordHighlight } from "@/components/savings-statement";
+
 import styles from "./fuel-saving.module.css";
 
 const trialSteps = [
@@ -71,6 +73,7 @@ export default function FuelSavingPage() {
             alt="Mining haul trucks at an industrial site"
             fetchPriority="high"
             fill
+            loading="eager"
             sizes="100vw"
             src="/simera/fleet.webp"
           />
@@ -84,9 +87,9 @@ export default function FuelSavingPage() {
         <div className={`wrap ${styles.trialContent}`}>
           <div>
             <h2 id="fleet-trial-title">How a fleet trial works</h2>
-            <p className="mo-wh__text site-lead" data-moment="word-highlight">
+            <WordHighlight className="mo-wh__text site-lead">
               Measure changes in fuel use and wear on your own equipment.
-            </p>
+            </WordHighlight>
           </div>
           <ol className={styles.steps}>
             {trialSteps.map((step, index) => (

@@ -1,4 +1,5 @@
 .hero {
+  --site-focus-ring: var(--electron);
   display: grid;
   grid-template-rows: auto minmax(240px, 1fr);
   min-height: 100svh;
@@ -47,6 +48,7 @@
 }
 
 .measurementInner > p {
+  --bg: var(--lumen);
   --ink: var(--graphite-deep);
   --muted: var(--body-muted);
   --accent: var(--graphite);
@@ -56,6 +58,12 @@
   font-weight: 700;
   line-height: 1.13;
   letter-spacing: -0.035em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .measurementInner [class~="mo-w"]:not([class~="is-on"]) {
+    color: color-mix(in oklab, var(--ink) 70%, var(--bg));
+  }
 }
 
 .steps,
@@ -102,6 +110,7 @@
 }
 
 .close {
+  --site-focus-ring: var(--electron);
   background: var(--graphite);
   color: var(--paper);
 }
