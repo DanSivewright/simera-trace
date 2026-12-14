@@ -1,0 +1,157 @@
+.hero {
+  display: grid;
+  grid-template-rows: auto minmax(240px, 1fr);
+  min-height: 100svh;
+  padding-top: calc(var(--nav-height) + clamp(18px, 4vh, 48px));
+  background: var(--graphite);
+  color: var(--paper);
+}
+
+.heroCopy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(24px, 5vw, 80px);
+  padding-bottom: clamp(26px, 4vh, 48px);
+}
+
+.heroCopy h1 {
+  max-width: 14ch;
+}
+
+.heroCopy a,
+.close a {
+  margin-top: 20px;
+}
+
+.heroImage {
+  min-height: clamp(240px, 41vh, 510px);
+}
+
+.heroImage img {
+  object-position: center 44%;
+}
+
+.measurement,
+.treatments,
+.close {
+  display: grid;
+  min-height: 100svh;
+  align-items: center;
+  padding-block: clamp(52px, 9vh, 105px);
+}
+
+.measurement {
+  background: var(--lumen);
+  color: var(--graphite-deep);
+}
+
+.measurementInner > p {
+  --ink: var(--graphite-deep);
+  --muted: var(--body-muted);
+  --accent: var(--graphite);
+  max-width: 27ch;
+  margin-block: clamp(26px, 5vh, 60px) clamp(38px, 7vh, 92px);
+  font-size: clamp(1.6rem, 4.1vw, 3.95rem);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+}
+
+.steps,
+.treatmentList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 44px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  border-top: 1px solid color-mix(in srgb, var(--graphite) 30%, transparent);
+  padding-top: 17px;
+}
+
+.steps p,
+.treatmentList p {
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.treatments {
+  background: var(--paper);
+}
+
+.treatments h2 {
+  max-width: 24ch;
+  margin-bottom: clamp(30px, 6vh, 58px);
+}
+
+.treatmentList {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.treatmentPhoto {
+  aspect-ratio: 16 / 8;
+  margin-bottom: 22px;
+}
+
+.treatmentList a {
+  margin-top: 8px;
+}
+
+.close {
+  background: var(--graphite);
+  color: var(--paper);
+}
+
+.closeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 6vw, 96px);
+  align-items: center;
+}
+
+.closeGrid p {
+  margin-top: 18px;
+}
+
+.map img {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+  margin-inline: auto;
+}
+
+@media (max-width: 800px) {
+  .heroCopy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 700px) {
+  .heroImage {
+    min-height: 225px;
+  }
+
+  .heroCopy a,
+  .close a {
+    width: 100%;
+  }
+
+  .steps,
+  .treatmentList,
+  .closeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .treatmentList {
+    gap: 30px;
+  }
+
+  .map img {
+    width: min(100%, 300px);
+  }
+}

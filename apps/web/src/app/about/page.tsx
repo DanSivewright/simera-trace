@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
-import { SiteClose, SiteHero } from "@/components/site-sections";
+import { SavingsStatement } from "@/components/savings-statement";
+
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "About Simera Trace",
@@ -10,56 +13,153 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
+const treatments = [
+  {
+    href: "/thermal-xr",
+    name: "Thermal-XR",
+    description:
+      "A coating that helps HVAC and refrigeration coils release heat.",
+    image: "/simera/cooling-system.webp",
+    alt: "Fan assemblies on outdoor cooling equipment",
+  },
+  {
+    href: "/fuel-saving",
+    name: "G-Lubricant",
+    description:
+      "An additive that works with existing engine oil to reduce friction in diesel equipment.",
+    image: "/simera/fleet.webp",
+    alt: "Heavy diesel haul trucks",
+  },
+] as const;
+
 export default function AboutPage() {
   return (
     <main id="main-content" tabIndex={-1}>
-      <SiteHero
-        label="About Simera Trace"
-        title="Graphene for cooling systems and fleets"
-        description="We work with industrial operators in Africa and the Middle East to evaluate graphene treatments using their equipment and operating data."
-        image={{
-          src: "/simera/coating-application.webp",
-          alt: "Technician coating heat exchange equipment",
-        }}
-      />
-      <section className="section site-editorial">
-        <div className="wrap site-split">
-          <div>
-            <h2>Two treatments, one measurement process</h2>
-            <p>
-              We work with operations and maintenance teams to agree what to
-              measure, record a baseline and compare performance under
-              comparable loads.
-            </p>
+      <section
+        aria-labelledby="page-title"
+        className={`section hero ${styles.hero}`}
+        data-enter
+      >
+        <div className={`wrap ${styles.heroCopy}`}>
+          <div className="site-hero-copy">
+            <p className="site-tag">About Simera Trace</p>
+            <h1 id="page-title">Graphene trials on industrial equipment</h1>
           </div>
-          <ul className="site-editorial-row-list">
+          <div className="site-hero-copy">
+            <p className="site-lead">
+              We help operations and maintenance teams evaluate graphene
+              treatments in Africa and the Middle East.
+            </p>
+            <a className="btn site-button" href="#how-we-measure">
+              See how we measure results
+            </a>
+          </div>
+        </div>
+        <div
+          className={`site-photo ${styles.heroImage}`}
+          data-enter-media
+          data-visual
+        >
+          <Image
+            alt="Technician applying a coating to heat exchange equipment"
+            fetchPriority="high"
+            fill
+            sizes="100vw"
+            src="/simera/coating-application.webp"
+            unoptimized
+          />
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="measurement-title"
+        className={`section ${styles.measurement}`}
+        id="how-we-measure"
+      >
+        <div className={`wrap ${styles.measurementInner}`}>
+          <h2 id="measurement-title">How we measure a trial</h2>
+          <SavingsStatement />
+          <ol className={styles.steps}>
             <li>
-              <h3>Thermal-XR</h3>
+              <h3>Equipment and readings</h3>
               <p>
-                A surface coating for HVAC and refrigeration coils that improves
-                heat rejection.
+                Agree which equipment to include and which readings matter to
+                your team.
               </p>
-              <Link className="site-text-link" href="/thermal-xr">
-                See Thermal-XR
-              </Link>
             </li>
             <li>
-              <h3>G-Lubricant</h3>
-              <p>
-                A graphene additive that works with existing engine oil to
-                reduce friction in diesel equipment.
-              </p>
-              <Link className="site-text-link" href="/fuel-saving">
-                See G-Lubricant
-              </Link>
+              <h3>Treatment</h3>
+              <p>Apply the coating or lubricant to the agreed equipment.</p>
             </li>
+            <li>
+              <h3>Results</h3>
+              <p>Compare the readings with your team to see what changed.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="treatments-title"
+        className={`section ${styles.treatments}`}
+      >
+        <div className="wrap">
+          <h2 id="treatments-title">
+            Treatments for cooling systems and fleets
+          </h2>
+          <ul className={styles.treatmentList}>
+            {treatments.map(({ href, name, description, image, alt }) => (
+              <li key={href}>
+                <div
+                  className={`site-photo ${styles.treatmentPhoto}`}
+                  data-visual
+                >
+                  <Image
+                    alt={alt}
+                    fill
+                    sizes="(max-width: 700px) 88vw, 44vw"
+                    src={image}
+                    unoptimized
+                  />
+                </div>
+                <h3>{name}</h3>
+                <p>{description}</p>
+                <Link className="site-text-link" href={href}>
+                  See {name}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
-      <SiteClose
-        title="An evaluation for your equipment"
-        description="Tell us which assets you operate and what you want to measure."
-      />
+
+      <section
+        aria-labelledby="about-contact-title"
+        className={`section ${styles.close}`}
+      >
+        <div className={`wrap ${styles.closeGrid}`}>
+          <div>
+            <h2 id="about-contact-title">A trial for your site</h2>
+            <p className="site-lead">
+              Tell us which cooling systems or vehicles you operate and what you
+              want to measure.
+            </p>
+            <Link className="btn site-button" href="/contact">
+              Contact the team
+            </Link>
+          </div>
+          <div className={styles.map} data-visual>
+            <Image
+              alt=""
+              height={672}
+              sizes="(max-width: 700px) 70vw, 38vw"
+              src="/simera/africa-network.webp"
+              unoptimized
+              width={645}
+            />
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
