@@ -1,0 +1,245 @@
+.hero {
+  --site-focus-ring: var(--electron);
+  min-block-size: 100svh;
+  display: grid;
+  color: var(--paper);
+  background: var(--graphite-deep);
+  padding-block: calc(var(--nav-height) + 12px) clamp(18px, 3vh, 34px);
+}
+
+.heroFrame {
+  min-block-size: 35rem;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  justify-items: start;
+}
+
+.heroPhoto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.heroPhoto > img {
+  object-position: center 44%;
+}
+
+.heroCopy {
+  inline-size: min(100%, 35rem);
+  padding: clamp(26px, 3.4vw, 48px);
+  background: var(--graphite-deep);
+}
+
+.heroCopy h1 {
+  max-inline-size: 15ch;
+  font-size: clamp(2.45rem, 4.4vw, 4rem);
+}
+
+.productName {
+  margin-block-end: 12px;
+  color: var(--electron);
+  font-weight: 700;
+}
+
+.mechanism,
+.measurement,
+.close {
+  min-block-size: 100svh;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(52px, 8vh, 88px);
+}
+
+.mechanismGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  gap: clamp(18px, 3vh, 34px) 24px;
+}
+
+.mechanismHeading {
+  grid-column: 1 / -1;
+  display: grid;
+  align-items: end;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+}
+
+.mechanismHeading h2 {
+  max-inline-size: 17ch;
+}
+
+.systemPhoto {
+  grid-column: 1 / -1;
+  min-block-size: clamp(260px, 46vh, 490px);
+}
+
+.systemPhoto > img {
+  object-position: center 53%;
+}
+
+.coilDetail {
+  border-block-start: 1px solid
+    color-mix(in srgb, var(--graphite) 28%, transparent);
+  padding-block-start: 16px;
+}
+
+.coilDetail p {
+  max-inline-size: 40ch;
+  margin-block-start: 8px;
+  line-height: 1.55;
+}
+
+.measurement {
+  background: var(--lumen);
+}
+
+.measurementInner {
+  --bg: var(--lumen);
+  --ink: var(--graphite-deep);
+  --accent: var(--graphite);
+  --font-display: var(--font-open-sans);
+  --display-weight: 700;
+  --t-h2: clamp(1.65rem, 3.1vw, 3rem);
+  --display-tracking: -0.045em;
+}
+
+.measurementInner h2 {
+  max-inline-size: 27ch;
+}
+
+.measurementInner .statement {
+  max-inline-size: 26ch;
+  margin-block: clamp(24px, 5vh, 60px);
+  color: var(--graphite-deep);
+  font-size: var(--t-h2);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.1;
+  text-wrap: pretty;
+}
+
+.measurementInner .statement [class~="mo-w"] {
+  color: color-mix(in oklab, var(--ink) 70%, var(--bg));
+}
+
+.measurementInner .statement [class~="mo-w"][class~="is-on"] {
+  color: var(--ink);
+}
+
+.measurementInner .statement strong [class~="mo-w"][class~="is-on"] {
+  color: var(--accent);
+}
+
+.readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vh, 32px) 24px;
+  margin-block: 0 24px;
+}
+
+.readings div {
+  border-top: 1px solid var(--graphite);
+  padding-top: 14px;
+}
+
+.readings dt {
+  font-weight: 700;
+}
+
+.readings dd {
+  margin-block-start: 5px;
+}
+
+.close {
+  --site-focus-ring: var(--electron);
+  color: var(--paper);
+  background: var(--graphite-deep);
+}
+
+.closeInner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.closeInner h2 {
+  max-inline-size: 16ch;
+}
+
+.closeInner p {
+  margin-block: 22px 28px;
+}
+
+.closeArtwork {
+  position: relative;
+  min-block-size: clamp(220px, 55vh, 525px);
+}
+
+.closeArtwork img {
+  object-fit: contain;
+}
+
+@media (max-width: 720px) {
+  .heroFrame {
+    min-block-size: 0;
+    align-content: start;
+    align-items: start;
+    padding: 0;
+  }
+
+  .heroCopy {
+    inline-size: 100%;
+    padding: 12px 0 24px;
+  }
+
+  .heroCopy h1 {
+    max-inline-size: 16ch;
+    font-size: clamp(2rem, 8.4vw, 2.9rem);
+  }
+
+  .heroCopy .heroLead {
+    margin-block-start: 14px;
+  }
+
+  .heroCopy .action {
+    margin-block-start: 18px;
+  }
+
+  .heroPhoto {
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    z-index: 0;
+  }
+
+  .mechanismGrid,
+  .mechanismHeading,
+  .readings,
+  .closeInner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .systemPhoto {
+    min-block-size: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .closeArtwork {
+    min-block-size: clamp(180px, 30svh, 300px);
+  }
+
+  .heroCopy .action,
+  .closeInner .action {
+    inline-size: 100%;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .measurementInner .statement [class~="mo-w"] {
+    color: var(--ink);
+  }
+}

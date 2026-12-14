@@ -1,0 +1,203 @@
+.hero {
+  --site-focus-ring: var(--electron);
+  --h: 1;
+  position: relative;
+  display: grid;
+  min-block-size: 100svh;
+  padding-bottom: clamp(20px, 4vh, 40px);
+  color: var(--paper);
+  background: var(--graphite-deep);
+}
+
+.heroStage {
+  display: grid;
+  grid-template-rows: auto minmax(clamp(170px, 30svh, 390px), 1fr);
+}
+
+.heroContent {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: clamp(12px, 2.2vh, 22px);
+  padding-block: calc(var(--nav-height) + clamp(12px, 3.8vh, 42px))
+    clamp(32px, 6vh, 68px);
+}
+
+.heroContent h1 {
+  max-inline-size: 20ch;
+}
+
+.fleet {
+  position: relative;
+  overflow: hidden;
+}
+
+.fleet img {
+  object-fit: cover;
+  object-position: center 56%;
+}
+
+.trial,
+.education {
+  --h: 1;
+  min-block-size: 100svh;
+  padding-block: clamp(56px, 11svh, 112px);
+}
+
+.trial {
+  --bg: var(--lumen);
+  --ink: var(--graphite-deep);
+  background: var(--lumen);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trial [class~="mo-w"]:not([class~="is-on"]) {
+    color: color-mix(in oklab, var(--ink) 70%, var(--bg));
+  }
+}
+
+.trialContent {
+  display: grid;
+  gap: clamp(42px, 11vh, 110px);
+}
+
+.trialContent h2,
+.educationContent h2,
+.close h2 {
+  margin-block-end: 20px;
+}
+
+.steps,
+.videoList {
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.steps li::marker,
+.videoList li::marker {
+  font-size: 0;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 56px);
+}
+
+.steps li {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 13px;
+  border-block-start: 1px solid var(--graphite);
+  padding-block-start: 22px;
+}
+
+.stepNumber {
+  display: block;
+  color: var(--graphite);
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.steps p {
+  max-inline-size: 32ch;
+  color: var(--body-ink);
+}
+
+.educationContent {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+}
+
+.videoList {
+  border-block-start: 1px solid var(--graphite);
+}
+
+.videoList li {
+  border-block-end: 1px solid var(--graphite);
+}
+
+.videoList a {
+  display: flex;
+  inline-size: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  min-block-size: 64px;
+}
+
+.videoList a::after {
+  content: "↗";
+}
+
+.lattice {
+  position: relative;
+  min-block-size: min(52svh, 600px);
+  overflow: hidden;
+  background: var(--graphite);
+}
+
+.lattice img {
+  object-fit: cover;
+}
+
+.close {
+  --h: 1;
+  display: grid;
+  align-items: center;
+  min-block-size: 100svh;
+  padding-block: clamp(56px, 10svh, 96px);
+  background: var(--mint);
+}
+
+.closeContent {
+  display: grid;
+  gap: clamp(32px, 7vh, 72px);
+}
+
+.closeArtwork {
+  position: relative;
+  min-block-size: clamp(180px, 32vh, 350px);
+  background: var(--graphite-deep);
+}
+
+.closeArtwork img {
+  object-fit: contain;
+}
+
+.closeButton {
+  margin-block-start: 24px;
+}
+
+@media (max-width: 767px) {
+  .heroStage {
+    grid-template-rows: auto minmax(clamp(180px, 28svh, 380px), 1fr);
+  }
+
+  .steps,
+  .educationContent {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps p {
+    max-inline-size: 44ch;
+  }
+
+  .lattice {
+    min-block-size: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroButton,
+  .closeButton {
+    inline-size: 100%;
+  }
+}

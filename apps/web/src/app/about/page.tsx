@@ -1,98 +1,165 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
-import { PageSection } from "@/components/page-section";
+import { SavingsStatement } from "@/components/savings-statement";
+
+import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "About Simera Trace",
+  description:
+    "How Simera Trace tests graphene coatings and lubricants on industrial equipment across Africa and the Middle East.",
+  alternates: { canonical: "/about" },
+};
+
+const treatments = [
+  {
+    href: "/thermal-xr",
+    name: "Thermal-XR",
+    description:
+      "A coating that helps HVAC and refrigeration coils release heat.",
+    image: "/simera/cooling-system.webp",
+    alt: "Fan assemblies on cooling equipment",
+  },
+  {
+    href: "/fuel-saving",
+    name: "G-Lubricant",
+    description:
+      "An additive that works with existing engine oil to reduce friction in diesel equipment.",
+    image: "/simera/fleet.webp",
+    alt: "Heavy diesel haul trucks",
+  },
+] as const;
 
 export default function AboutPage() {
   return (
-    <PageSection variant="hero">
-    <main className="page-surface mx-auto flex max-w-3xl flex-col gap-12 rounded-20 px-6 py-16 md:my-10">
-      <div className="flex flex-col gap-4">
-        <p className="text-label-sm text-text-sub-600">About Simera Trace</p>
-        <h1 className="text-title-h2 text-text-strong-950">
-          Graphene expertise for mining
-        </h1>
-        <p className="text-paragraph-md text-text-sub-600">
-          We are pioneers in graphene lubrication for heavy industry—the first to
-          bring this technology to Africa. Our team works on site at mines across
-          Africa and the Middle East, running fuel savings trials that prove energy
-          and maintenance benefits with your data, not generic claims.
-        </p>
-      </div>
-
-      <section className="flex flex-col gap-4">
-        <h2 className="text-title-h4 text-text-strong-950">What it is</h2>
-        <p className="text-paragraph-md text-text-sub-600">
-          A graphene lubricant mixed into your existing engine oil. It is designed
-          for diesel and petrol engines in mining plant—haul trucks, loaders,
-          drills, generators, and more. You do not replace your oil programme; you
-          enhance it with a proven additive applied at the correct ratio.
-        </p>
+    <main id="main-content" tabIndex={-1}>
+      <section
+        aria-labelledby="page-title"
+        className={`section hero ${styles.hero}`}
+        data-enter
+      >
+        <div className={`wrap ${styles.heroStage}`}>
+          <div className={`hero-text ${styles.heroCopy}`}>
+            <div className="site-hero-copy">
+              <p className="site-tag">About Simera Trace</p>
+              <h1 id="page-title">Graphene trials on industrial equipment</h1>
+            </div>
+            <div className="site-hero-copy">
+              <p className="site-lead">
+                We help operations and maintenance teams evaluate graphene
+                treatments in Africa and the Middle East.
+              </p>
+              <a className="btn site-button" href="#how-we-measure">
+                See how we measure results
+              </a>
+            </div>
+          </div>
+          <div
+            className={`site-photo ${styles.heroImage}`}
+            data-enter-media
+            data-visual
+          >
+            <Image
+              alt="Technician applying a coating to heat exchange equipment"
+              fetchPriority="high"
+              fill
+              loading="eager"
+              sizes="(max-width: 1440px) 88vw, 1260px"
+              src="/simera/coating-application.webp"
+            />
+          </div>
+        </div>
       </section>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-title-h4 text-text-strong-950">How it works</h2>
-        <ol className="flex list-decimal flex-col gap-3 pl-5 text-paragraph-md text-text-sub-600">
-          <li>
-            <strong className="text-text-strong-950">Surface protection.</strong>{" "}
-            Graphene flakes migrate to metal surfaces inside the engine and form a
-            slippery, protective layer.
-          </li>
-          <li>
-            <strong className="text-text-strong-950">Less friction.</strong> Moving
-            parts slide with less resistance—so less fuel is burned to do the same
-            work.
-          </li>
-          <li>
-            <strong className="text-text-strong-950">Heat management.</strong> Heat
-            moves away from contact points faster, protecting rings, bearings, and
-            liners under load.
-          </li>
-          <li>
-            <strong className="text-text-strong-950">Wear reduction.</strong>{" "}
-            Smoother surfaces and boundary protection mean less scuffing and longer
-            component life over time.
-          </li>
-        </ol>
+      <section
+        aria-labelledby="measurement-title"
+        className={`section ${styles.measurement}`}
+        id="how-we-measure"
+      >
+        <div className={`wrap ${styles.measurementInner}`}>
+          <h2 id="measurement-title">Graphene trial measurements</h2>
+          <SavingsStatement />
+          <ol className={styles.steps}>
+            <li>
+              <h3>Equipment baseline</h3>
+              <p>
+                Agree which equipment to include and which readings matter to
+                your team.
+              </p>
+            </li>
+            <li>
+              <h3>Coating or lubricant</h3>
+              <p>Apply the coating or lubricant to the agreed equipment.</p>
+            </li>
+            <li>
+              <h3>Equipment performance</h3>
+              <p>Compare the readings with your team to see what changed.</p>
+            </li>
+          </ol>
+        </div>
       </section>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-title-h4 text-text-strong-950">What you save</h2>
-        <p className="text-paragraph-md text-text-sub-600">
-          <strong className="text-text-strong-950">Energy and fuel.</strong> Most
-          sites see diesel reductions in the 5–8% range after on-site validation,
-          with up to 8% possible when equipment runs under higher load.
-        </p>
-        <p className="text-paragraph-md text-text-sub-600">
-          <strong className="text-text-strong-950">Equipment life.</strong> Less
-          friction and wear at the metal interface supports longer intervals between
-          major repairs—especially on assets where downtime costs the most.
-        </p>
-        <p className="text-paragraph-sm text-text-soft-400">
-          Results depend on your fleet, load profile, and baseline. That is why
-          every engagement starts with a fuel savings trial on your mine.
-        </p>
+      <section
+        aria-labelledby="treatments-title"
+        className={`section ${styles.treatments}`}
+      >
+        <div className="wrap">
+          <h2 id="treatments-title">
+            Treatments for cooling systems and fleets
+          </h2>
+          <ul className={styles.treatmentList}>
+            {treatments.map(({ href, name, description, image, alt }) => (
+              <li key={href}>
+                <div
+                  className={`site-photo ${styles.treatmentPhoto}`}
+                  data-visual
+                >
+                  <Image
+                    alt={alt}
+                    fill
+                    sizes="(max-width: 700px) 88vw, 44vw"
+                    src={image}
+                  />
+                </div>
+                <h3>{name}</h3>
+                <p>{description}</p>
+                <Link className="site-text-link" href={href}>
+                  See {name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-title-h4 text-text-strong-950">Why Simera Trace</h2>
-        <p className="text-paragraph-md text-text-sub-600">
-          We combine deep graphene knowledge with on-the-ground mining experience.
-          We set up the trial, train your team, measure fuel and wear indicators,
-          and leave you with auditable results—so leadership and maintenance can
-          decide together on rollout.
-        </p>
-        <p className="text-paragraph-md text-text-sub-600">
-          <Link href="/contact" className="text-primary-base underline">
-            Start your fuel savings trial
-          </Link>{" "}
-          or{" "}
-          <Link href="/assessment" className="text-primary-base underline">
-            take the free assessment
-          </Link>{" "}
-          to estimate savings first.
-        </p>
+      <section
+        aria-labelledby="about-contact-title"
+        className={`section ${styles.close}`}
+      >
+        <div className={`wrap ${styles.closeGrid}`}>
+          <div>
+            <h2 id="about-contact-title">A trial for your site</h2>
+            <p className="site-lead">
+              Tell us which cooling systems or vehicles you operate and what you
+              want to measure.
+            </p>
+            <Link className="btn site-button" href="/contact">
+              Contact the team
+            </Link>
+          </div>
+          <div className={styles.map} data-visual>
+            <Image
+              alt=""
+              height={672}
+              sizes="(max-width: 700px) 70vw, 38vw"
+              src="/simera/africa-network.webp"
+              width={645}
+            />
+          </div>
+        </div>
       </section>
     </main>
-    </PageSection>
   );
 }

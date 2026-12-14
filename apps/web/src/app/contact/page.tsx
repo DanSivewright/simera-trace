@@ -1,32 +1,38 @@
-import Link from "next/link";
+import type { Metadata } from "next";
 
 import { ContactForm } from "@/components/forms/contact-form";
-import { PageSection } from "@/components/page-section";
+import { SiteHero } from "@/components/site-sections";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Discuss Thermal-XR for HVAC and refrigeration or G-Lubricant for diesel equipment with Simera Trace.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (
-    <PageSection variant="featured" pattern="dots">
-    <main className="mx-auto flex max-w-2xl flex-col gap-10 px-6 py-16">
-      <div className="flex flex-col gap-4">
-        <p className="text-label-sm text-text-sub-600">Get in touch</p>
-        <h1 className="text-text-strong-950 text-title-h2">
-          Start a conversation
-        </h1>
-        <p className="text-paragraph-md text-text-sub-600">
-          Tell us about your operation. We will respond within one business day
-          to discuss an on-site fuel savings trial and how graphene lubricant
-          can cut energy costs and extend equipment life at your mine.
-        </p>
-        <p className="text-label-sm text-text-soft-400">
-          Your information is kept confidential and used only to respond to your
-          enquiry.
-        </p>
-      </div>
-
-      <div className="page-surface rounded-20 p-6">
-        <ContactForm />
-      </div>
+    <main id="main-content" tabIndex={-1}>
+      <SiteHero
+        title="Talk to Simera Trace"
+        description="Tell us about your operation and what you want to measure. We can discuss whether Thermal-XR or G-Lubricant fits your equipment."
+      >
+        <a className="btn site-button" href="#enquiry">
+          Open the enquiry form
+        </a>
+      </SiteHero>
+      <section
+        aria-labelledby="enquiry-heading"
+        className="section site-form-section"
+        id="enquiry"
+      >
+        <div className="wrap site-form-wrap">
+          <h2 id="enquiry-heading">Send an enquiry</h2>
+          <div className="site-form-panel">
+            <ContactForm />
+          </div>
+        </div>
+      </section>
     </main>
-    </PageSection>
   );
 }
