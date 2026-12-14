@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { SiteClose, SiteHero } from "@/components/site-sections";
+import { MeasurementStatement } from "./measurement-statement";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Thermal-XR energy saving",
@@ -14,56 +15,110 @@ export const metadata: Metadata = {
 export default function ThermalXrPage() {
   return (
     <main id="main-content" tabIndex={-1}>
-      <SiteHero
-        label="Thermal-XR"
-        title="Graphene coating for cooling systems"
-        description="Thermal-XR helps HVAC and refrigeration coils release heat. Better heat rejection can lower the work a compressor needs to do on existing equipment."
-        image={{
-          src: "/simera/cooling-system.webp",
-          alt: "Fans and coils on an outdoor cooling system",
-        }}
+      <section
+        aria-labelledby="page-title"
+        className={`section hero ${styles.hero}`}
+        data-enter
       >
-        <Link className="btn site-button" href="/contact">
-          Discuss your cooling system
-        </Link>
-      </SiteHero>
-      <section className="section site-editorial">
-        <div className="wrap site-split">
-          <div>
-            <h2>How coil coating affects the compressor</h2>
-            <p>
-              Thermal-XR increases the emissivity of a metal surface, helping
-              condenser coils reject heat. This can lower compressor head
-              pressure and electricity use.
+        <div className={`wrap ${styles.heroFrame}`}>
+          <div className={`site-hero-copy ${styles.heroCopy}`}>
+            <p className={styles.productName}>Thermal-XR</p>
+            <h1 id="page-title">Graphene coating for cooling coils</h1>
+            <p className={`site-lead ${styles.heroLead}`}>
+              Thermal-XR helps existing HVAC and refrigeration coils release
+              heat. Simera Trace works with operators in Africa and the Middle
+              East.
             </p>
-            <p>
-              We compare power draw and operating conditions before and after
-              treatment to establish what changed on your system.
-            </p>
-            <p>
-              The coating has been tested for salt-spray corrosion resistance.
-              That matters for the life of equipment in coastal and industrial
-              settings.
-            </p>
-            <Link className="site-text-link" href="/case-studies">
-              See case studies
+            <Link
+              className={`btn site-button ${styles.action}`}
+              href="/contact"
+            >
+              Discuss your cooling system
             </Link>
           </div>
-          <div className="site-photo site-page-hero-photo" data-visual>
+          <div
+            className={`site-photo ${styles.heroPhoto}`}
+            data-enter-media
+            data-visual
+          >
             <Image
-              src="/simera/coating-application.webp"
-              alt="Technician applying a coating to heat exchange equipment"
+              alt="Technician applying Thermal-XR to heat exchange equipment"
+              fetchPriority="high"
               fill
-              sizes="(max-width: 767px) 90vw, 45vw"
+              sizes="(max-width: 720px) 88vw, (max-width: 1440px) 88vw, 1260px"
+              src="/simera/coating-application.webp"
               unoptimized
             />
           </div>
         </div>
       </section>
-      <SiteClose
-        title="Thermal-XR for your site"
-        description="Tell us about your HVAC or refrigeration equipment so we can discuss a measurement plan and share relevant field data."
-      />
+
+      <section
+        aria-labelledby="coil-mechanism-title"
+        className={`section ${styles.mechanism}`}
+      >
+        <div className={`wrap ${styles.mechanismGrid}`}>
+          <div className={styles.mechanismHeading}>
+            <h2 id="coil-mechanism-title">What changes at the coil</h2>
+            <p className="site-lead">
+              The coating increases the metal surface’s emissivity, helping the
+              condenser release heat.
+            </p>
+          </div>
+          <div className={`site-photo ${styles.systemPhoto}`} data-visual>
+            <Image
+              alt="Fans and coils on an outdoor cooling system"
+              fill
+              sizes="(max-width: 1440px) 88vw, 1260px"
+              src="/simera/cooling-system.webp"
+              unoptimized
+            />
+          </div>
+          <div className={styles.coilDetail}>
+            <h3>Compressor load</h3>
+            <p>
+              Better heat rejection can lower compressor head pressure and
+              electricity use.
+            </p>
+          </div>
+          <div className={styles.coilDetail}>
+            <h3>Corrosion resistance</h3>
+            <p>
+              The coating has been tested for salt-spray resistance, relevant to
+              cooling equipment in coastal and industrial settings.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="coil-measurement-title"
+        className={`section ${styles.measurement}`}
+      >
+        <div className={`wrap ${styles.measurementInner}`}>
+          <h2 id="coil-measurement-title">Measuring power draw on site</h2>
+          <MeasurementStatement />
+          <Link className="site-text-link" href="/case-studies">
+            See case studies
+          </Link>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="coil-contact-title"
+        className={`section ${styles.close}`}
+      >
+        <div className={`wrap ${styles.closeInner}`}>
+          <h2 id="coil-contact-title">Thermal-XR for your equipment</h2>
+          <p className="site-lead">
+            Tell us what you operate and what you want to measure. We can
+            discuss a plan and share relevant field data.
+          </p>
+          <Link className={`btn site-button ${styles.action}`} href="/contact">
+            Discuss your cooling system
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }
