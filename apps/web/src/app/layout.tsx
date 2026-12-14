@@ -59,6 +59,7 @@ export default function RootLayout({
       data-radius="soft"
       data-buttons="pill"
       data-motion="on"
+      suppressHydrationWarning
     >
       <head>
         <link href="/assets/motion/motion.css" rel="stylesheet" />
